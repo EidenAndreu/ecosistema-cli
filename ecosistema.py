@@ -43,6 +43,14 @@ def dibujar_tablero(ancho, alto, bichos, comidas):
 
     return tablero
 
+def comer_si_hay_comida(bicho, comidas, ganancia=5):
+    posicion = (bicho.x, bicho.y)
+    if posicion in comidas:
+        comidas.remove(posicion)  # Elimina la comida del conjunto
+        bicho.energia += ganancia  # Aumenta la energía del bicho
+        return True  # Indica que el bicho ha comido
+    return False  # Indica que no había comida en la posición del bicho
+
 if __name__ == "__main__":
     tablero = crear_tablero(ancho, alto)
 
@@ -55,6 +63,12 @@ if __name__ == "__main__":
 
     # Turno de prueba: mover el bicho a la derecha (dx=1, dy=0)
     bichos[0].mover(1, 0, ancho, alto)
+    tablero = dibujar_tablero(ancho, alto, bichos, comidas)
+    print_tablero(tablero)
+    print("Energia después de mover: ", bichos[0].energia)
+    comer_si_hay_comida(bichos[0], comidas)
+    bichos[0].mover(0, 1, ancho, alto)  # Mover hacia abajo
+    comer_si_hay_comida(bichos[0], comidas)
     tablero = dibujar_tablero(ancho, alto, bichos, comidas)
     print_tablero(tablero)
     print("Energia después de mover: ", bichos[0].energia)

@@ -6,6 +6,13 @@ class Bicho:
         self.x = x
         self.y = y
         self.energia = energia
+    def mover(self, dx, dy, ancho, alto):
+        self.x += dx
+        self.y += dy
+        # Asegurarse de que el bicho no salga del tablero
+        self.x = max(0, min(self.x, ancho - 1))
+        self.y = max(0, min(self.y, alto - 1))
+        self.energia = max(0, self.energia - 1)  # Reducir energía al moverse
 
 def crear_tablero(ancho, alto):
     tablero = []
@@ -38,7 +45,16 @@ def dibujar_tablero(ancho, alto, bichos, comidas):
 
 if __name__ == "__main__":
     tablero = crear_tablero(ancho, alto)
+
     comidas = {(1, 1), (3, 4), (5, 5)}
     bichos = [Bicho(2, 3, 10)]
+
     tablero = dibujar_tablero(ancho, alto, bichos, comidas)
     print_tablero(tablero)
+    print("Energia inicial: ", bichos[0].energia)
+
+    # Turno de prueba: mover el bicho a la derecha (dx=1, dy=0)
+    bichos[0].mover(1, 0, ancho, alto)
+    tablero = dibujar_tablero(ancho, alto, bichos, comidas)
+    print_tablero(tablero)
+    print("Energia después de mover: ", bichos[0].energia)
